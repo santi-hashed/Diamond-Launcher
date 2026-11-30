@@ -1,4 +1,4 @@
-      name: Compilar Diamond Launcher
+name: Compilar Diamond Launcher
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
       - name: Instalar dependencias y compilar
         run: |
           pip install customtkinter requests pillow psutil pyinstaller
-          pyinstaller --collect-all customtkinter --collect-all PIL --name "Diamond Launcher" main.py
+          pyinstaller --collect-all customtkinter --name "Diamond Launcher" main.py
       - name: Subir ejecutable listo
         uses: actions/upload-artifact@v4
         with:
