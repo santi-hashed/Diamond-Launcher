@@ -14,7 +14,7 @@ jobs:
           python-version: '3.11'
       - name: Instalar dependencias y compilar
         run: |
-          pip install customtkinter requests pillow pyinstaller
+          pip install customtkinter requests pillow psutil pyinstaller
           pyinstaller --noconsole --collect-all customtkinter --name "Diamond Launcher" main.py
       - name: Subir ejecutable listo
         uses: actions/upload-artifact@v4
