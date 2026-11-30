@@ -8,14 +8,12 @@ import webbrowser
 import customtkinter as ctk
 from PIL import Image, ImageDraw
 import requests
-import tiendas_api
 
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
 
 ARCHIVO_BIBLIOTECA = "diamond_biblioteca.json"
 
-# Paleta Diamond UI
 COLOR_FONDO = "#090d16"
 COLOR_SIDEBAR = "#0f172a"
 COLOR_TARJETA = "#1e293b"
@@ -46,7 +44,7 @@ class DiamondLauncher(ctk.CTk):
     self.juegos = self.cargar_biblioteca()
     self.vista_actual = "biblioteca"
     self.filtro_actual = "Todos"
-    self.juego_seleccionado = self.juegos if self.juegos else None
+    self.juego_seleccionado = self.juegos[0] if self.juegos else None
     self.cache_imagenes = {}
 
     self.grid_columnconfigure(1, weight=1)
@@ -56,9 +54,6 @@ class DiamondLauncher(ctk.CTk):
     self.construir_area_principal()
     self.mostrar_vista_biblioteca()
 
-  # ==========================================
-  # PERSISTENCIA Y LOGO
-  # ==========================================
   def cargar_biblioteca(self):
     if os.path.exists(ARCHIVO_BIBLIOTECA):
       try:
@@ -87,9 +82,6 @@ class DiamondLauncher(ctk.CTk):
     )
     return ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
 
-  # ==========================================
-  # BARRA LATERAL
-  # ==========================================
   def construir_sidebar(self):
     self.sidebar = ctk.CTkFrame(
         self, width=230, corner_radius=0, fg_color=COLOR_SIDEBAR
@@ -119,7 +111,6 @@ class DiamondLauncher(ctk.CTk):
         text_color=COLOR_DIAMANTE,
     ).pack(anchor="w")
 
-    # Botón Añadir Juego
     ctk.CTkButton(
         self.sidebar,
         text="+ Añadir Juego",
@@ -132,7 +123,6 @@ class DiamondLauncher(ctk.CTk):
         command=self.abrir_modal_agregar,
     ).pack(fill="x", padx=18, pady=(0, 20))
 
-    # Navegación
     ctk.CTkLabel(
         self.sidebar,
         text="MENÚ",
@@ -166,7 +156,6 @@ class DiamondLauncher(ctk.CTk):
     )
     self.btn_nav_tiendas.pack(fill="x", padx=15, pady=2)
 
-    # Filtros por plataforma
     ctk.CTkLabel(
         self.sidebar,
         text="PLATAFORMAS",
@@ -206,9 +195,6 @@ class DiamondLauncher(ctk.CTk):
     for w in self.main_area.winfo_children():
       w.destroy()
 
-  # ==========================================
-  # VISTA 1: BIBLIOTECA
-  # ==========================================
   def mostrar_vista_biblioteca(self):
     self.vista_actual = "biblioteca"
     self.btn_nav_biblio.configure(
@@ -347,3 +333,19 @@ class DiamondLauncher(ctk.CTk):
         text_color="#f8fafc",
     ).pack(anchor="w", pady=(5, 2))
 
+    ctk.CTkLabel(
+        panel_info,
+        text=f"Sesiones jugadas: {juego.get('veces_jugado', 0)}  •  Listo",
+        font=("Segoe UI", 12),
+        text_color="#94a3b8",
+    ).pack(anchor="w")
+
+    acciones = ctk.CTkFrame(panel_info, fg_color="transparent")
+    acciones.pack(anchor="w", pady=(15, 0))
+
+    ctk.CTkButton(
+        acciones,
+        text="▶  JUGAR AHORA",
+        width=170,
+        height=40,
+        corner_radius=8,
