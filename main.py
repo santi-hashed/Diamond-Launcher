@@ -4,6 +4,7 @@ import os
 import subprocess
 import threading
 from tkinter import filedialog, messagebox
+import traceback
 import webbrowser
 import customtkinter as ctk
 from PIL import Image, ImageDraw
@@ -44,7 +45,7 @@ class DiamondLauncher(ctk.CTk):
     self.juegos = self.cargar_biblioteca()
     self.vista_actual = "biblioteca"
     self.filtro_actual = "Todos"
-    self.juego_seleccionado = self.juegos[0] if self.juegos else None
+    self.juego_seleccionado = self.juegos if self.juegos else None
     self.cache_imagenes = {}
 
     self.grid_columnconfigure(1, weight=1)
